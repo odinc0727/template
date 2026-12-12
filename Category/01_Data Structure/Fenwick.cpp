@@ -26,7 +26,7 @@ struct Fenwick {
     int select(const T& k) {
         T cur {};
         int x = 0;
-        for (int i = 1 << std::__lg(n); i; i >>= 1) {
+        for (int i = std::bit_floor(unsigned(n)); i > 0; i >>= 1) {
             if (x + i <= n && cur + t[x + i - 1] <= k) {
                 x += i;
                 cur = cur + t[x - 1];
