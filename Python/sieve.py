@@ -88,13 +88,11 @@ def generate_palindromes():
 def sieve(n: int):
     isPrime = [True] * (n + 1)
     isPrime[0] = isPrime[1] = False
-    primes = []
-    for i in range(2, n + 1):
+    for i in range(2, isqrt(n) + 1):
         if isPrime[i]:
-            primes.append(i)
             for j in range(i * i, n + 1, i):
                 isPrime[j] = False
-    return primes, isPrime
+    return isPrime
 
 
 # 线性筛  LinearScreen / EulerScreen
